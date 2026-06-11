@@ -1,0 +1,63 @@
+/* Site theme. Tweak the variables below to build your own
+   look (Y2K palette, fonts, etc.) - everything else reads from these. */
+
+:root {
+  /* TODO: vervang door je eigen kleuren/fonts */
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-accent: #ff66cc;
+  --color-link: #0000ee;
+  --color-link-visited: #551a8b;
+
+  --font-body: system-ui, sans-serif;
+  --font-heading: var(--font-body);
+
+  --max-width: 800px;
+  --spacing: 1rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--color-link-visited);
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing);
+}
+
+/* Shared nav (layout/nav.html) */
+.site-nav {
+  display: flex;
+  gap: var(--spacing);
+  padding: var(--spacing);
+  border-bottom: 1px solid var(--color-text);
+}
+
+/* Shared footer (layout/footer.html) */
+.site-footer {
+  margin-top: calc(var(--spacing) * 2);
+  padding: var(--spacing);
+  border-top: 1px solid var(--color-text);
+  font-size: 0.875rem;
+}
