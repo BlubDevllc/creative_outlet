@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><!-- TODO: titel --> - Creative Outlet</title>
-  <link rel="stylesheet" href="/creative_outlet/assets/css/reset.css">
-  <link rel="stylesheet" href="/creative_outlet/assets/css/style.css">
+  <title><!-- TODO: titel --> · <!-- TODO: merknaam --></title>
+  <script>document.documentElement.dataset.dosis = localStorage.getItem('dosis') || '0';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
   <nav class="site-nav">
-    <a href="/">Home</a>
-    <a href="/portfolio/">Portfolio</a>
-    <a href="/blog/">Blog</a>
-    <a href="/gallery/" aria-current="page">Gallery</a>
+    <a href="../../index.html">home</a>
+    <a href="../../portfolio/index.html">portfolio</a>
+    <a href="../../blog/index.html">blog</a>
+    <a href="../../gallery/index.html" aria-current="page">gallery</a>
   </nav>
 
-  <main class="page">
+  <main>
     <article class="work">
-      <h1><!-- TODO: titel --></h1>
-      <img src="/assets/img/placeholder.png" alt="<!-- TODO: omschrijving -->">
       <p class="meta"><!-- TODO: tools / datum --></p>
+      <h1><!-- TODO: titel --></h1>
+      <img src="../../assets/img/placeholder.png" alt="<!-- TODO: omschrijving -->">
       <p><!-- TODO: beschrijving --></p>
 
-      <a class="back-link" href="/gallery/">&larr; Terug naar gallery</a>
+      <a class="back-link" href="../index.html">&larr; terug naar gallery</a>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 <!-- TODO: jouw naam --></p>
-    <p>Views: <!--#views --> &middot; Followers: <!--#followers --></p>
-  </footer>
+  <div class="ad-corner" aria-hidden="true">
+    <span class="tagline"><!-- TODO: tagline --></span>
+    <span class="logo"><!-- TODO: merknaam --></span>
+  </div>
 </body>
 </html>

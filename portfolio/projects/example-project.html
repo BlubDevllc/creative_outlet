@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><!-- TODO: projectnaam --> - Creative Outlet</title>
-  <link rel="stylesheet" href="/creative_outlet/assets/css/reset.css">
-  <link rel="stylesheet" href="/creative_outlet/assets/css/style.css">
+  <title><!-- TODO: projectnaam --> · <!-- TODO: merknaam --></title>
+  <script>document.documentElement.dataset.dosis = localStorage.getItem('dosis') || '0';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
   <nav class="site-nav">
-    <a href="/">Home</a>
-    <a href="/portfolio/" aria-current="page">Portfolio</a>
-    <a href="/blog/">Blog</a>
-    <a href="/gallery/">Gallery</a>
+    <a href="../../index.html">home</a>
+    <a href="../../portfolio/index.html" aria-current="page">portfolio</a>
+    <a href="../../blog/index.html">blog</a>
+    <a href="../../gallery/index.html">gallery</a>
   </nav>
 
-  <main class="page">
+  <main>
     <article class="project">
-      <h1><!-- TODO: projectnaam --></h1>
       <p class="meta"><!-- TODO: datum / tech stack / rol --></p>
+      <h1><!-- TODO: projectnaam --></h1>
 
-      <div>
+      <div class="post__body">
         <!-- TODO: beschrijving, screenshots, links -->
       </div>
 
-      <a class="back-link" href="/portfolio/">&larr; Terug naar portfolio</a>
+      <a class="back-link" href="../index.html">&larr; terug naar portfolio</a>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 <!-- TODO: jouw naam --></p>
-    <p>Views: <!--#views --> &middot; Followers: <!--#followers --></p>
-  </footer>
+  <div class="ad-corner" aria-hidden="true">
+    <span class="tagline"><!-- TODO: tagline --></span>
+    <span class="logo"><!-- TODO: merknaam --></span>
+  </div>
 </body>
 </html>

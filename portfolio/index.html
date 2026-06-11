@@ -3,32 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Creative Outlet</title>
-  <link rel="stylesheet" href="/creative_outlet/assets/css/reset.css">
-  <link rel="stylesheet" href="/creative_outlet/assets/css/style.css">
+  <title>portfolio · <!-- TODO: merknaam --></title>
+  <script>document.documentElement.dataset.dosis = localStorage.getItem('dosis') || '0';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
   <nav class="site-nav">
-    <a href="/">Home</a>
-    <a href="/portfolio/" aria-current="page">Portfolio</a>
-    <a href="/blog/">Blog</a>
-    <a href="/gallery/">Gallery</a>
+    <a href="../index.html">home</a>
+    <a href="../portfolio/index.html" aria-current="page">portfolio</a>
+    <a href="../blog/index.html">blog</a>
+    <a href="../gallery/index.html">gallery</a>
   </nav>
 
-  <main class="page">
-    <h1>Portfolio</h1>
+  <main>
+    <header class="page-header">
+      <span class="eyebrow">archief 01</span>
+      <h1>portfolio</h1>
+    </header>
 
-    <div class="card-grid">
-      <article class="card">
-        <h2><a href="/portfolio/projects/example-project.html"><!-- TODO: projectnaam --></a></h2>
-        <p><!-- TODO: korte omschrijving --></p>
+    <!-- TODO (Fase 4): vervang deze handmatige lijst door de SSI #list directive -->
+    <section class="transmissions">
+      <article class="tx">
+        <a class="tx-visual" href="projects/example-project.html"><span class="tx-glyph">◯</span></a>
+        <div class="tx-text">
+          <span class="eyebrow"><!-- TODO: jaar / type project --></span>
+          <h2><a href="projects/example-project.html"><!-- TODO: projectnaam --></a></h2>
+          <p><!-- TODO: korte omschrijving --></p>
+        </div>
       </article>
-    </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 <!-- TODO: jouw naam --></p>
-    <p>Views: <!--#views --> &middot; Followers: <!--#followers --></p>
-  </footer>
+  <div class="ad-corner" aria-hidden="true">
+    <span class="tagline"><!-- TODO: tagline --></span>
+    <span class="logo"><!-- TODO: merknaam --></span>
+  </div>
 </body>
 </html>

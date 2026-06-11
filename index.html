@@ -3,35 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home - Creative Outlet</title>
-  <link rel="stylesheet" href="/creative_outlet/assets/css/reset.css">
-  <link rel="stylesheet" href="/creative_outlet/assets/css/style.css">
+  <title><!-- TODO: merknaam --></title>
+  <script>document.documentElement.dataset.dosis = localStorage.getItem('dosis') || '0';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <nav class="site-nav">
-    <a href="/" aria-current="page">Home</a>
-    <a href="/portfolio/">Portfolio</a>
-    <a href="/blog/">Blog</a>
-    <a href="/gallery/">Gallery</a>
+    <a href="index.html" aria-current="page">home</a>
+    <a href="portfolio/index.html">portfolio</a>
+    <a href="blog/index.html">blog</a>
+    <a href="gallery/index.html">gallery</a>
   </nav>
 
-  <main class="page">
-    <section class="hero">
-      <h1><!-- TODO: jouw naam / titel --></h1>
-      <p><!-- TODO: korte intro over jezelf --></p>
+  <main>
+    <section class="ad-page" id="pillen">
+      <div class="ad-corner" aria-hidden="true">
+        <span class="tagline"><!-- TODO: tagline --></span>
+        <span class="logo"><!-- TODO: merknaam --></span>
+      </div>
+      <span class="eyebrow"><!-- TODO: eyebrow, bv. "dosering" --></span>
+      <h1><!-- TODO: titel, bv. "neem uw dosis" --></h1>
+      <p class="lead"><!-- TODO: korte intro-tekst --></p>
+      <div class="pill-rack">
+        <button class="pill" type="button" data-symbol="△" data-message="<!-- TODO: melding pil 1 -->" aria-label="neem pil 1"></button>
+        <button class="pill" type="button" data-symbol="○" data-message="<!-- TODO: melding pil 2 -->" aria-label="neem pil 2"></button>
+        <button class="pill" type="button" data-symbol="✕" data-message="<!-- TODO: melding pil 3 -->" aria-label="neem pil 3"></button>
+        <button class="pill" type="button" data-symbol="□" data-message="<!-- TODO: melding pil 4 -->" aria-label="neem pil 4"></button>
+      </div>
+      <p class="dosis-message" aria-live="polite"></p>
     </section>
 
-    <section class="links">
-      <h2>Links</h2>
-      <ul>
-        <li><a href="https://example.com"><!-- TODO: social link --></a></li>
-      </ul>
+    <section class="ad-page" id="aders">
+      <div class="ad-corner" aria-hidden="true">
+        <span class="tagline"><!-- TODO: tagline --></span>
+        <span class="logo"><!-- TODO: merknaam --></span>
+      </div>
+      <svg class="veins" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vein" d="M 100 900 C 200 700 150 500 350 450 C 500 420 480 250 600 100" />
+        <path class="vein" d="M 900 950 C 750 800 800 600 600 550 C 450 520 470 350 350 200" />
+        <path class="vein" d="M 50 300 C 200 350 250 500 450 520 C 600 540 650 700 800 750" />
+        <path class="vein" d="M 950 100 C 800 200 750 400 550 430 C 400 450 380 600 200 650" />
+      </svg>
+      <span class="eyebrow"><!-- TODO: eyebrow --></span>
+      <h1><!-- TODO: titel --></h1>
+      <p class="lead"><!-- TODO: korte tekst --></p>
+      <span class="scar scar--1" aria-hidden="true">△</span>
+      <span class="scar scar--2" aria-hidden="true">○</span>
+      <span class="scar scar--3" aria-hidden="true">✕</span>
+    </section>
+
+    <section class="ad-page" id="bijsluiter">
+      <div class="ad-corner" aria-hidden="true">
+        <span class="tagline"><!-- TODO: tagline --></span>
+        <span class="logo"><!-- TODO: merknaam --></span>
+      </div>
+      <div class="bijsluiter">
+        <h2><!-- TODO: titel bijsluiter --></h2>
+        <dl>
+          <dt>werkzame stof</dt>
+          <dd><!-- TODO: bv. "verwondering, 120 mg" --></dd>
+          <dt>dosering</dt>
+          <dd><!-- TODO --></dd>
+          <dt>werking</dt>
+          <dd><!-- TODO --></dd>
+          <dt>bijwerkingen</dt>
+          <dd><!-- TODO --></dd>
+          <dt>waarschuwingen</dt>
+          <dd><!-- TODO --></dd>
+        </dl>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 <!-- TODO: jouw naam --></p>
-    <p>Views: <!--#views --> &middot; Followers: <!--#followers --></p>
-  </footer>
+  <script src="assets/js/dosis.js" defer></script>
 </body>
 </html>

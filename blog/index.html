@@ -3,33 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog - Creative Outlet</title>
-  <link rel="stylesheet" href="/creative_outlet/assets/css/reset.css">
-  <link rel="stylesheet" href="/creative_outlet/assets/css/style.css">
+  <title>blog · <!-- TODO: merknaam --></title>
+  <script>document.documentElement.dataset.dosis = localStorage.getItem('dosis') || '0';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
   <nav class="site-nav">
-    <a href="/">Home</a>
-    <a href="/portfolio/">Portfolio</a>
-    <a href="/blog/" aria-current="page">Blog</a>
-    <a href="/gallery/">Gallery</a>
+    <a href="../index.html">home</a>
+    <a href="../portfolio/index.html">portfolio</a>
+    <a href="../blog/index.html" aria-current="page">blog</a>
+    <a href="../gallery/index.html">gallery</a>
   </nav>
 
-  <main class="page">
-    <h1>Blog</h1>
+  <main>
+    <header class="page-header">
+      <span class="eyebrow">logboek</span>
+      <h1>blog</h1>
+    </header>
 
     <!-- TODO (Fase 4): vervang deze handmatige lijst door de SSI #list directive -->
-    <ul class="post-list">
-      <li class="post-list__item">
-        <a href="/blog/posts/example-post.html"><!-- TODO: posttitel --></a>
-        <time datetime="2026-06-11">2026-06-11</time>
-      </li>
-    </ul>
+    <section class="transmissions">
+      <article class="tx">
+        <a class="tx-visual" href="posts/example-post.html"><span class="tx-glyph">◯</span></a>
+        <div class="tx-text">
+          <span class="eyebrow"><!-- TODO: categorie --></span>
+          <h2><a href="posts/example-post.html"><!-- TODO: posttitel --></a></h2>
+          <p><!-- TODO: korte omschrijving --></p>
+          <time datetime="2026-06-11">2026-06-11</time>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 <!-- TODO: jouw naam --></p>
-    <p>Views: <!--#views --> &middot; Followers: <!--#followers --></p>
-  </footer>
+  <div class="ad-corner" aria-hidden="true">
+    <span class="tagline"><!-- TODO: tagline --></span>
+    <span class="logo"><!-- TODO: merknaam --></span>
+  </div>
 </body>
 </html>

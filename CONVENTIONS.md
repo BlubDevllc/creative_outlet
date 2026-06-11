@@ -51,38 +51,97 @@ en de site naar Nekoweb gaat, kunnen pagina's omgezet worden naar het
 Kopieer de dichtstbijzijnde vergelijkbare pagina (bv. `portfolio/projects/example-project.html`
 voor een nieuw project) en pas aan:
 
-1. `<title>` in de `<head>`
-2. `aria-current="page"` staat op de juiste nav-link (verplaats 'm niet
+1. `<title>` in de `<head>` (patroon: `<!-- naam --> · <!-- TODO: merknaam -->`)
+2. De inline `<script>document.documentElement.dataset.dosis = ...</script>`
+   en de Google Fonts `<link rel="preconnect">` + stylesheet-link blijven
+   staan (zie "Dosis-systeem" hieronder resp. Michroma + Space Grotesk,
+   gebruikt door `style.css`)
+3. `aria-current="page"` staat op de juiste nav-link (verplaats 'm niet
    abusievelijk mee bij het kopiëren)
-3. De content in `<main class="page">`
-4. Links terug naar de overzichtspagina (`.back-link`)
+4. De content in `<main>`
+5. Links terug naar de overzichtspagina (`.back-link`)
+6. Het `.ad-corner`-blok na `</main>` blijft staan (tagline + logo,
+   zie "Beschikbare CSS-componenten")
 
-CSS- en padverwijzingen (`/creative_outlet/assets/css/...`, `/portfolio/`,
-etc.) zijn root-relative en hoeven niet aangepast te worden zolang de pagina
-ergens binnen de site staat.
+### Padverwijzingen zijn relatief
+
+Alle CSS-, nav- en interne links zijn **relatief** (geen `/...` paden), zodat
+pagina's werken via `file://` (gewoon dubbelklikken) en via elke lokale
+server, ongeacht subfolder. Patroon: ga met `../` terug naar de root, dan het
+volledige pad vanaf de root:
+
+| Bestand (diepte)                          | CSS / assets        | Home          | Portfolio              |
+|--------------------------------------------|---------------------|---------------|-------------------------|
+| `index.html` (0)                            | `assets/css/...`    | `index.html`  | `portfolio/index.html`  |
+| `portfolio/index.html` (1)                  | `../assets/css/...` | `../index.html` | `../portfolio/index.html` |
+| `portfolio/projects/example-project.html` (2) | `../../assets/css/...` | `../../index.html` | `../../portfolio/index.html` |
+
+`.back-link` naar de sectie-index gaat altijd één niveau omhoog: `../index.html`.
+Links naar een detailpagina binnen dezelfde sectie zijn gewoon het submap-pad,
+bv. vanuit `portfolio/index.html` naar `projects/example-project.html`.
+
+Bij conversie naar het SSI `#layout`-patroon (zie onderaan) worden dit weer
+root-relative paden (`/portfolio/`, `/assets/...`), zoals Nekoweb verwacht.
 
 ## Beschikbare CSS-componenten (`assets/css/style.css`)
 
-- `.site-nav` / `a[aria-current="page"]` - navigatiebalk, actieve pagina
-  krijgt accentkleur
-- `.site-footer` - footer met statistieken
-- `.hero` - intro-blok op de homepage
-- `.links` - link-lijst op de homepage (knoppen)
-- `.card-grid` / `.card` - grid van kaarten (portfolio-overzicht)
-- `.post-list` / `.post-list__item` - lijst van blogposts met datum
-- `.post`, `.project`, `.work` - wrapper voor een los item
+Thema "drie gescande advertenties" (<!-- TODO: merknaam -->): bruise-purple/
+groengeel kleurgrading, Michroma (display) + Space Grotesk (body), met
+scanlines/vignette/film-grain als vaste overlay (`body::before`/`::after` +
+`html::after`, zwaarder dan voorheen voor een "gescand" effect) en
+`cursor: crosshair`.
+
+- `.site-nav` / `a[aria-current="page"]` - kleine vaste navigatie rechtsboven
+  (pills, sick-glow op hover/actieve pagina), botst niet met fullscreen
+  ad-pages
+- `.ad-corner` / `.tagline` / `.logo` - tagline linksonder + logo
+  (gradient-tekst) rechtsonder, op elke pagina na `</main>`. Op gewone
+  pagina's `position: fixed` (watermerk), binnen `.ad-page` automatisch
+  `position: absolute`
+- `.ad-page` - fullscreen "advertentie"-sectie (homepage), `.ad-page h1` /
+  `p.lead` voor titel + intro; meerdere `.ad-page`'s in `<main>` krijgen
+  scroll-snap
+  - `.pill-rack` / `.pill` - 4 klikbare "pillen" met PS-symbool
+    (`data-symbol`) en melding (`data-message`); `.pill.taken` is de
+    verdwijn-animatie; `.dosis-message` toont de melding/eindtekst
+  - `.veins` / `.vein` - SVG met groeiende aderpaden (stroke-animatie);
+    `.scar` - PS-symbool-littekens met flicker
+  - `.bijsluiter` - "papieren" bijsluiter-paneel (kolommen, `dt`/`dd` voor
+    werkzame stof / dosering / bijwerkingen / etc.)
+- `.page-header` - titelblok bovenaan overzichtspagina's (portfolio/blog/gallery),
+  gebruikt `.eyebrow` + `h1`
+- `.transmissions` / `.tx` / `.tx-visual` / `.tx-glyph` / `.tx-text` -
+  lijst-layout op overzichtspagina's (één `.tx` per item). `.tx-visual` mag
+  een `<span class="tx-glyph">` (gradient-tekst) of `<img>` bevatten
+- `.post`, `.project`, `.work` - wrapper voor een los detailitem
   (gebruiken `.meta` voor datum/tags/tools)
-- `.post__body` - inhoud van een blogpost
-- `.gallery-grid` / `.gallery-grid__item` - grid van thumbnails
+- `.post__body` - inhoud van een blogpost/projectbeschrijving
 - `.back-link` - "terug naar overzicht"-link
+- `.eyebrow` - kleine uppercase label (gebruikt op meerdere plekken)
+- `.scar` - utility class voor een incidentele RGB-split flicker
 
 Kleuren, fonts, spacing staan als CSS custom properties in `:root` -
 pas die aan voor je eigen stijl, gebruik ze overal via `var(--naam)`
-i.p.v. losse waardes. Huidige set is een Y2K-startpunt (felle accenten,
-dashed borders, monospace headings) - vervang gerust.
+i.p.v. losse waardes.
 
 `reset.css` verwijdert browser-defaults (list bullets, link-underlines,
 marges). Zet stijlen die je wél wilt bewust terug in `style.css`.
+
+## Dosis-systeem (`assets/js/dosis.js`)
+
+Op de homepage (`#pillen`) kan de bezoeker 4 "pillen" innemen. Per pil:
+- de pil verdwijnt (`.taken`)
+- een melding verschijnt in `.dosis-message` (tekst uit `data-message`)
+- de dosis (0-4) wordt in `localStorage` opgeslagen en als `data-dosis`
+  op `<html>` gezet
+
+`style.css` gebruikt `html[data-dosis="1..4"] body` om de hele pagina
+progressief te verzadigen (`filter: saturate(...)`). Omdat de dosis in
+`localStorage` staat en élke pagina de inline
+`<script>document.documentElement.dataset.dosis = ...</script>`-snippet in
+`<head>` heeft, blijft die verzadiging zichtbaar op de hele site, ook na een
+refresh of op een andere pagina - "er is geen weg terug". `dosis.js` zelf
+(de klik-handlers) hoeft alleen op `index.html` geladen te worden.
 
 ## Bestandsnamen
 
