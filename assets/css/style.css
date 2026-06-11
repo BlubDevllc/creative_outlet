@@ -2,18 +2,21 @@
    look (Y2K palette, fonts, etc.) - everything else reads from these. */
 
 :root {
-  /* TODO: vervang door je eigen kleuren/fonts */
-  --color-bg: #ffffff;
-  --color-text: #111111;
-  --color-accent: #ff66cc;
-  --color-link: #0000ee;
-  --color-link-visited: #551a8b;
+  /* TODO: vervang door je eigen kleuren/fonts - dit is een Y2K-startpunt */
+  --color-bg: #fdf3ff;
+  --color-bg-alt: #ffffff;
+  --color-text: #2b0a3d;
+  --color-accent: #ff2fa6;
+  --color-accent-2: #00c2d1;
+  --color-link: #6a00ff;
+  --color-link-visited: #b400ff;
 
-  --font-body: system-ui, sans-serif;
-  --font-heading: var(--font-body);
+  --font-body: "Comic Sans MS", "Comic Sans", system-ui, sans-serif;
+  --font-heading: "Courier New", Courier, monospace;
 
   --max-width: 800px;
   --spacing: 1rem;
+  --border-dashed: 3px dashed var(--color-accent);
 }
 
 body {
@@ -29,6 +32,8 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 a {
@@ -46,18 +51,158 @@ a:visited {
   padding: var(--spacing);
 }
 
-/* Shared nav (layout/nav.html) */
+/* Nav */
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing);
   padding: var(--spacing);
-  border-bottom: 1px solid var(--color-text);
+  background-color: var(--color-bg-alt);
+  border-bottom: var(--border-dashed);
 }
 
-/* Shared footer (layout/footer.html) */
+.site-nav a {
+  padding: 0.25em 0.75em;
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg-alt);
+}
+
+/* Footer */
 .site-footer {
   margin-top: calc(var(--spacing) * 2);
   padding: var(--spacing);
-  border-top: 1px solid var(--color-text);
+  border-top: var(--border-dashed);
   font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Hero (home page) */
+.hero {
+  margin-bottom: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) var(--spacing);
+  border: var(--border-dashed);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--color-accent);
+  font-size: 2rem;
+}
+
+/* Links section (home page) */
+.links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+
+.links a {
+  display: inline-block;
+  padding: 0.5em 1em;
+  border: 2px solid var(--color-accent-2);
+  border-radius: 4px;
+}
+
+/* Card grid (portfolio) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+
+.card {
+  padding: var(--spacing);
+  background-color: var(--color-bg-alt);
+  border: var(--border-dashed);
+  border-radius: 8px;
+}
+
+.card h2 {
+  margin-bottom: 0.5em;
+  font-size: 1rem;
+}
+
+/* Post list (blog) */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+
+.post-list__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing);
+  padding-bottom: var(--spacing);
+  border-bottom: 1px dashed var(--color-text);
+}
+
+.post-list__item time {
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--color-accent-2);
+}
+
+/* Single post / project / work article */
+.post time,
+.project .meta,
+.work .meta {
+  display: block;
+  margin-bottom: var(--spacing);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--color-accent-2);
+}
+
+.post__body {
+  margin-top: var(--spacing);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: calc(var(--spacing) * 2);
+}
+
+/* Gallery grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+
+.gallery-grid__item {
+  display: block;
+  overflow: hidden;
+  border: var(--border-dashed);
+  border-radius: 8px;
+}
+
+.gallery-grid__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work img {
+  margin: var(--spacing) 0;
+  max-width: 100%;
+  border: var(--border-dashed);
+  border-radius: 8px;
 }
